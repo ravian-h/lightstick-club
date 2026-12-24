@@ -2,92 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Lightstick club</title>
+<title>Lightstick</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4a0d35">
-<meta name="description" content="Kpop app for you and your friends: fan profiles, group chat and photocard trading.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#fefefd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151516" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Make friends who love kpop. Start a club, decorate your toploader and trade photocards. Trial version.">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lightstick">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header id="stage">
-<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<path d="M180 0 20 420H400ZM820 0 600 420H980Z" fill="#6d1a4e"/><path d="M500 0 340 420H660Z" fill="#862560"/>
-<path d="M0 330Q500 270 1000 330V420H0Z" fill="#360826"/><g id="crowd" fill="#2b0820"></g></svg>
-<div class="in">
-<div class="top"><h1>Lightstick club</h1><button id="edit" hidden>My profile</button></div>
-<p id="say" role="status">Doors are opening…</p>
-<div id="sticks"></div>
-</div>
-</header>
-<main class="in">
-<p id="note" role="alert" hidden></p>
-
-<section id="v-login" class="view" hidden><form class="box" id="login">
-<h2>Come in</h2>
-<label>Email address<input id="email" type="email" autocomplete="email" required></label>
-<label>Password, at least 8 characters<input id="pass" type="password" autocomplete="current-password" minlength="8" required></label>
-<div class="acts start"><button name="act" value="in">Log in</button><button class="plain" name="act" value="up">New account</button><button type="button" class="plain" id="guest">Continue without an account</button></div>
-<p class="dim">Without an account, your profile only lives on this device. If you log out or delete the app, it’s gone.</p>
-<p class="dim">Your friends can’t see your email address. The person who runs the app can.</p>
-</form></section>
-
-<section id="v-club" class="view" hidden><div class="two">
-<form class="box" id="join"><h2>Join a club</h2><label>Your friend’s club code<input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" required></label><button>Go to the club</button></form>
-<form class="box" id="create"><h2>Start a club</h2><label>Name of your club<input id="cname" maxlength="40" autocomplete="off" required></label><button>Create club</button></form>
-</div></section>
-
-<div id="v-main" class="view" hidden>
-<nav role="tablist" aria-label="Sections">
-<button role="tab" id="t-vrienden" aria-controls="vrienden">Friends</button>
-<button role="tab" id="t-chat" aria-controls="chat">Chat</button>
-<button role="tab" id="t-kaarten" aria-controls="kaarten">Photocards</button>
-</nav>
-<section id="vrienden" role="tabpanel" aria-labelledby="t-vrienden">
-<div class="cards" id="fans"></div>
-<div class="box" id="clubbox"><h2 id="clubname">Club</h2><p>Club code: <strong id="clubcode"></strong></p>
-<p class="dim">Anyone with this code can join the club, up to 50 people.</p>
-<div class="acts start"><button id="invite">Invite friends</button><button id="newcode" class="plain">New code</button><button id="leave" class="plain">Leave club</button></div></div>
-</section>
-<section id="chat" role="tabpanel" aria-labelledby="t-chat" hidden>
-<div id="log" aria-live="polite" tabindex="0" aria-label="Messages"></div>
-<form class="line" id="send"><input id="draft" aria-label="Message" placeholder="Write something to the group" maxlength="600" autocomplete="off"><button>Send</button></form>
-</section>
-<section id="kaarten" role="tabpanel" aria-labelledby="t-kaarten" hidden>
-<div class="box"><h2>Possible trades</h2><ul id="deals"></ul></div>
-<div class="two">
-<div class="box"><h2>I have extra</h2><form class="line" id="f-have"><input id="i-have" aria-label="Extra card" placeholder="Group, name, album" maxlength="80" autocomplete="off"><button>Add</button></form><ul id="l-have"></ul></div>
-<div class="box"><h2>I’m looking for</h2><form class="line" id="f-want"><input id="i-want" aria-label="Card you want" placeholder="Group, name, album" maxlength="80" autocomplete="off"><button>Add</button></form><ul id="l-want"></ul></div>
-</div>
-<p class="dim">A trade shows up when you and a friend write the card the same way. Capitals and punctuation don’t matter.</p>
-</section>
-</div>
-
-<p id="trial" class="dim" hidden>Trial version: everything stays on this device. Friends can’t join yet.</p>
-<div id="account" class="acts start" hidden><button id="logout" class="plain">Log out</button><button id="wipe" class="plain">Delete my account</button></div>
-<p id="install" class="dim">To put this on your home screen, choose Share in Safari and then Add to Home Screen. In Chrome, open the menu and choose Install app.</p>
-</main>
-
-<dialog id="dlg" aria-labelledby="dh"><form id="prof">
-<h2 id="dh">My fan profile</h2>
-<label>Nickname<input id="p-nick" required maxlength="24" autocomplete="off"></label>
-<label>Bias<input id="p-bias" maxlength="40" autocomplete="off" placeholder="Your favourite idol"></label>
-<label>I’m listening to<input id="p-song" maxlength="80" autocomplete="off" placeholder="Title and artist"></label>
-<fieldset><legend>Favourite groups</legend><div class="pick" id="groups"></div></fieldset>
-<label>Other groups, separated by commas<input id="p-other" maxlength="200" autocomplete="off"></label>
-<fieldset><legend>Colour of your lightstick</legend><div class="pick" id="colors"></div></fieldset>
-<p class="dim">Only people in your club see your profile in the app.</p>
-<div class="acts"><button type="button" class="plain" id="cancel">Cancel</button><button id="save">Save profile</button></div>
-</form></dialog>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="local.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div id="app"><main id="scr" class="scr"></main><div id="foot"></div><nav id="nav" aria-label="Menu"></nav></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
