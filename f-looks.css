@@ -4,3 +4,9 @@
 .looks-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:12px 10px;padding-top:10px}
 .looks-row button{display:block;padding:0 0 6px;min-width:44px;min-height:44px;border-bottom:2px solid transparent}
 .looks-row button[aria-pressed=true]{border-bottom-color:var(--ink)}
+
+/* Extra sleeves */
+.f-hearts .pl{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23e63970' d='M10 16C5 12 3 10 3 7.500 3 4 8 3 10 6.500 12 3 17 4 17 7.500 17 10 15 12 10 16Z'/%3E%3C/svg%3E") 0 0/11cqw 11cqw,#ffe1eb;border-color:#d4608c80}
+.f-night .pl{background:radial-gradient(circle,#fff 0 .7cqw,#fff0 1.1cqw) 0 0/11cqw 13cqw,radial-gradient(circle,#ffe27a 0 .9cqw,#fff0 1.4cqw) 4cqw 6cqw/17cqw 11cqw,radial-gradient(circle,#fff9 0 .4cqw,#fff0 .8cqw) 2cqw 3cqw/7cqw 8cqw,linear-gradient(160deg,#171b4a,#3a2b72 55%,#1a1640);border-color:#0d0f2e}
+.f-dots .pl{background:radial-gradient(circle,#fff 0 2.2cqw,#fff0 2.6cqw) 0 0/11cqw 11cqw,radial-gradient(circle,#fff 0 2.2cqw,#fff0 2.6cqw) 5.5cqw 5.5cqw/11cqw 11cqw,#ff8c8c;border-color:#c24b4b80}
+.f-mint .pl{background:repeating-linear-gradient(45deg,#bff0d9 0 4cqw,#f4fffa 4cqw 8cqw);border-color:#3d9c7480}

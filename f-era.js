@@ -1,6 +1,7 @@
 /* Which came first? Two albums by one group, tap the older one. Facts only from App.LIST. */
 (window.Features=window.Features||[]).push(App=>{const{A,SCR,esc,btn,head,tabs}=App;
-const st=()=>App.store('era',{src:'mine',best:0});
+const st=()=>{const s=App.store('era',{src:'mine',best:0});if(!Number.isInteger(s.best)||s.best<0||s.best>8)s.best=0;return s};
+const say=t=>{let e=document.getElementById('era-live');if(!e){e=document.createElement('div');e.id='era-live';e.className='era-sr';e.setAttribute('aria-live','polite');document.body.appendChild(e)}e.textContent='';setTimeout(()=>e.textContent=t,60)};
 let game=null;
 const usable=G=>new Set(G.a.map(x=>x.y)).size>1;
 const own=()=>{const me=App.S.me,g=me&&Array.isArray(me.groups)?me.groups:[];return App.LIST.filter(G=>g.includes(G.g)&&usable(G))};
@@ -28,7 +29,7 @@ SCR['x-era']=()=>{
   const{q,i,pick,right,miss}=game;
   if(i>=q.length)return [`${title()}<p class="lead">You got ${right} of ${q.length}.</p>${miss.length?`<h2 class="era-h">The ones you missed</h2>${miss.map(r=>{const o=r.two[older(r)],n=r.two[1-older(r)];return `<div class="era-miss"><b>${esc(r.g)}</b><span class="s">${esc(o.n)} (${esc(o.y)}) came before ${esc(n.n)} (${esc(n.y)})</span></div>`}).join('')}`:'<p>You didn’t miss any.</p>'}<p>${btn('era_menu','Change groups','','txt')}</p>`,btn('era_start','Play again','','main wide')];
   const r=q[i],done=pick>=0,o=older(r);
-  return [`${title()}<p class="s">Round ${i+1} of ${q.length}</p><p class="lead">${esc(r.g)}: which came first?</p>${r.two.map((x,j)=>`<button type="button" class="era-pick${done&&j===o?' era-first':''}" data-a="era_pick" data-v="${j}"${done?' disabled':''}><b>${esc(x.n)}</b>${done?`<span>${esc(x.y)}${j===o?', came first':''}${j===pick?', your pick':''}</span>`:''}</button>`).join('')}<p class="era-say" role="status">${done?(pick===o?'That’s right.':'Not this time.'):''}</p>`,done?btn('era_next',i+1<q.length?'Next':'See score','','main wide'):''];
+  return [`${title()}<p class="s">Round ${i+1} of ${q.length}</p><p class="lead">${esc(r.g)}: which came first?</p>${r.two.map((x,j)=>`<button type="button" class="era-pick${done&&j===o?' era-first':''}" data-a="era_pick" data-v="${j}"${done?' aria-disabled="true"':''}><b>${esc(x.n)}</b>${done?`<span>${esc(x.y)}${j===o?', came first':''}${j===pick?', your pick':''}</span>`:''}</button>`).join('')}<p class="era-say">${done?(pick===o?'That’s right.':'Not this time.'):''}</p>`,done?btn('era_next',i+1<q.length?'Next':'See score','','main wide'):''];
 };
 A.era_src=v=>{st().src=v==='all'?'all':'mine'};
 A.era_start=()=>{deal()};
@@ -38,10 +39,11 @@ A.era_pick=v=>{
   const r=game.q[game.i];if(!r)return 1;
   game.pick=+v;
   if(+v===older(r))game.right++;else game.miss.push(r);
+  const w=r.two[older(r)];say(`${+v===older(r)?'That’s right.':'Not this time.'} ${w.n} came first, in ${w.y}.`);
 };
 A.era_next=()=>{
   if(!game||game.pick<0)return 1;
   game.i++;game.pick=-1;
-  if(game.i===game.q.length&&game.right>st().best)st().best=game.right;
+  if(game.i===game.q.length){say(`You got ${game.right} of ${game.q.length}.`);if(game.right>st().best)st().best=game.right}
 };
 });

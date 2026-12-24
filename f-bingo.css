@@ -5,3 +5,8 @@
 .bingo-grid button:focus-visible{outline:2px solid var(--ink);outline-offset:-5px}
 .bingo-grid button[aria-pressed=true]:focus-visible{outline-color:var(--bg)}
 .bingo-say{text-align:center;font-weight:500;padding:14px 0}
+.bingo-h{margin-top:28px}
+.bingo-own{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);min-height:48px}
+.bingo-own span{min-width:0;overflow-wrap:anywhere}
+.bingo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bingo-own button{flex:none}

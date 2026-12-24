@@ -23,11 +23,11 @@ function card(p){const m=App.crew(),voted=Number.isInteger(p.me),names=p.o.map((
   return `<section class="vote-poll"><h2>${esc(p.q)}</h2>${p.o.map((o,i)=>voted
     ?`<button type="button" class="vote-res" data-a="vote_pick" data-v="${p.id}:${i}" aria-pressed="${p.me===i}"><span class="vote-top"><b>${esc(o)}</b><span>${names[i].length}</span></span><span class="vote-bar" aria-hidden="true"><i style="width:${total?names[i].length/total*100:0}%"></i></span><span class="s">${names[i].length?esc(names[i].join(', ')):'No votes'}</span></button>`
     :btn('vote_pick',esc(o),p.id+':'+i,'line2 wide vote-opt')).join('')}
-  <div class="vote-foot"><span class="s" role="status">${!m.length?'Nobody else is in your club yet.':wait?`Waiting for ${wait} ${wait===1?'vote':'votes'}`:'Everyone has voted'}${voted?'':'. Vote to see results.'}</span>${btn('vote_del','Remove poll',p.id)}</div></section>`}
+  <div class="vote-foot"><span class="s" role="status">${!m.length?'Nobody else is in your club yet.':wait?`Waiting for ${wait} ${wait===1?'vote':'votes'}`:'Everyone has voted'}${voted?'':'. Vote to see results.'}</span>${btn('vote_del',sure===p.id?'Tap again to remove':'Remove poll',p.id)}</div></section>`}
 function form(){const inp=(k,label,max)=>`<div class="line"><input id="f-${k}" data-f="${k}" value="${esc(App.S.f[k]||'')}" maxlength="${max}" autocomplete="off" aria-label="${label}" placeholder="${label}"></div>`;
   return `<div class="vote-new"><p class="s">Start from an idea</p><div class="vote-ideas">${IDEAS.map(([n],i)=>btn('vote_idea',n,i)).join('')}${btn('vote_idea','Our groups','g')}</div>
   <form data-s="vote_form">${inp('vote_q','Your question',80)}${[0,1,2,3].map(i=>inp('vote_'+i,`Option ${i+1}${i>1?' (optional)':''}`,30)).join('')}<button class="main wide">Start poll</button></form></div>`}
-App.slot('club',()=>{if(!App.S.club)return '';const p=st().polls[0];return `<button type="button" class="item top" data-a="go" data-v="x-vote"><div><b>Club polls</b><span class="s vote-cut">${p?esc(p.q):'Ask your club a question'}</span></div><span class="txt">Open</span></button>`});
+App.slot('club',()=>{sure='';if(!App.S.club)return '';const p=st().polls[0];return `<button type="button" class="item top" data-a="go" data-v="x-vote"><div><b>Club polls</b><span class="s vote-cut">${p?esc(p.q):'Ask your club a question'}</span></div><span class="txt">Open</span></button>`});
 SCR['x-vote']=()=>{const s=st(),top=head('Club polls',btn('go','Back','club'));
   if(!App.S.club)return [top+'<p class="lead">Join or start a club to make polls.</p>'];
   const open=s.open||!s.polls.length,full=s.polls.length>=5?'<p class="s">Starting a new poll removes your oldest one.</p>':'';
@@ -44,5 +44,6 @@ F.vote_form=()=>{const t=k=>String(App.S.f[k]||'').trim(),q=t('vote_q'),o=KEYS.s
   if(new Set(o.map(x=>x.toLowerCase())).size<o.length)return App.toast('Each option needs to be different.');
   s.n=Math.max(s.n||0,...s.polls.map(p=>+p.id.slice(1)))+1;s.polls.unshift({id:'p'+s.n,q:q.slice(0,80),o:o.map(x=>x.slice(0,30)),v:{},me:null});s.polls.length=Math.min(s.polls.length,5);s.open=false;fill('',[]);App.render()};
 A.vote_pick=v=>{const[id,i]=String(v).split(':'),p=st().polls.find(p=>p.id===id);if(!p||p.o[i]===undefined||fast())return 1;p.me=+i};
-A.vote_del=v=>{if(fast())return 1;const s=st();s.polls=s.polls.filter(p=>p.id!==v)};
+let sure='';
+A.vote_del=v=>{if(fast())return 1;if(sure!==v){sure=v;return}sure='';const s=st();s.polls=s.polls.filter(p=>p.id!==v)};
 });

@@ -1,7 +1,9 @@
 .era-pick{display:flex;flex-direction:column;justify-content:center;gap:4px;width:100%;min-height:96px;padding:16px 0;text-align:left;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;font:inherit;cursor:pointer;overflow-wrap:anywhere}
 .era-pick b{font-size:1.35rem;line-height:1.2}
-.era-pick:disabled{color:var(--ink);opacity:1;cursor:default}
+.era-pick[aria-disabled=true]{cursor:default}
+.era-pick:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .era-first{border-bottom:3px solid var(--ink)}
 .era-say{min-height:1.5em;font-weight:700}
 .era-h{margin-top:24px}
 .era-miss{display:flex;flex-direction:column;padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.era-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

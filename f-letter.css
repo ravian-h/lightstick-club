@@ -1,0 +1,21 @@
+.letter-opts{display:flex;flex-wrap:wrap;gap:0 16px;margin-bottom:12px}
+.letter-opt{min-height:44px;min-width:44px;background:none;border:0;border-bottom:2px solid transparent;padding:0;cursor:pointer}
+.letter-opt[aria-pressed="true"]{border-bottom-color:var(--ink);font-weight:600}
+.letter-pic svg{width:36px;height:36px;display:block;margin:4px auto}
+.letter-opts:has(.letter-pic){gap:0 10px}
+.letter-paper{position:relative;border:1px solid var(--line);padding:52px 24px 48px;margin:12px 6px 20px;min-height:200px;background-color:var(--bg)}
+.letter-text{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:28px;min-height:56px}
+.letter-from{margin:28px 0 0;text-align:right;font-style:italic;overflow-wrap:anywhere;padding-right:28px}
+.letter-lined{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,var(--line) 27px 28px);background-position:0 52px}
+.letter-grid{background-image:repeating-linear-gradient(to bottom,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(to right,transparent 0 23px,var(--line) 23px 24px)}
+.letter-dots{background-image:radial-gradient(var(--soft) 1px,transparent 1.5px);background-size:16px 16px}
+.letter-air{border:8px solid transparent;border-image:repeating-linear-gradient(45deg,var(--ink) 0 10px,transparent 10px 20px,var(--soft) 20px 30px,transparent 30px 40px) 8}
+.letter-st{position:absolute;width:48px;height:48px;pointer-events:none}
+.letter-st svg{width:100%;height:100%}
+.letter-c0{top:-6px;left:-6px;transform:rotate(-14deg)}
+.letter-c1{top:-6px;right:-6px;transform:rotate(12deg)}
+.letter-c2{bottom:-6px;left:-6px;transform:rotate(8deg)}
+.letter-mini{flex:0 0 36px;height:44px;border:1px solid var(--line);background-size:8px 8px}
+.letter-mini.letter-lined{background-position:0 0;background-image:repeating-linear-gradient(to bottom,transparent 0 7px,var(--line) 7px 8px)}
+.letter-mini.letter-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px)}
+.letter-mini.letter-air{border-width:4px}

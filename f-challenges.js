@@ -1,5 +1,6 @@
 // Album bracket: two albums at a time until one favourite is left. Compares albums only.
 (window.Features=window.Features||[]).push(App=>{const{A,SCR,esc,btn,head,norm}=App;
+let sure=false;
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const st=()=>{const s=App.store('challenges',{cur:null,past:{}});if(!obj(s.past))s.past={};return s};
 const group=g=>App.LIST.find(x=>x.g===g);
@@ -14,7 +15,7 @@ const cur=()=>{const c=st().cur;if(!obj(c)||!Array.isArray(c.field)||!Array.isAr
 const start=g=>{const G=group(g);if(!G||!size(G))return;const all=albums(G);for(let i=all.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[all[i],all[j]]=[all[j],all[i]]}st().cur={g:G.g,field:all.slice(0,size(G)),picks:[]}};
 const round=left=>left>4?'Quarter-final':left>2?'Semi-final':'Final';
 
-App.slot('play',()=>{const k=cur(),on=k&&k.done.length<k.c.field.length-1;return `<button type="button" class="item" data-a="go" data-v="x-challenges"><div><b>Album bracket</b><span class="s">${on?`Unfinished: ${esc(k.G.g)}`:'Two albums at a time until one is left'}</span></div><span class="txt">${on?'Resume':'Open'}</span></button>`});
+App.slot('play',()=>{sure=false;const k=cur(),on=k&&k.done.length<k.c.field.length-1;return `<button type="button" class="item" data-a="go" data-v="x-challenges"><div><b>Album bracket</b><span class="s">${on?`Unfinished: ${esc(k.G.g)}`:'Two albums at a time until one is left'}</span></div><span class="txt">${on?'Resume':'Open'}</span></button>`});
 
 const row=G=>{const p=past(G.g)[0],n=size(G);return `<button type="button" class="item" data-a="challenges_start" data-v="${esc(G.g)}"><div><b>${esc(G.g)}</b><span class="s">${p?`Last winner: ${esc(p.w)}`:`Bracket of ${n}`}</span></div><span class="txt">Start</span></button>`};
 const picker=()=>{const mine=[...(App.S.me?.groups||[])].map(g=>norm(String(g))),all=App.LIST.filter(size),a=all.filter(G=>mine.includes(norm(G.g))),b=all.filter(G=>!a.includes(G));
@@ -30,14 +31,15 @@ ${old.length?`<h2 class="challenges-h">Earlier winners</h2><ul class="challenges
 const match=({c,G,q,done})=>{const total=c.field.length,left=total/2**Math.floor(Math.log2(total/(total-done.length))),inRound=done.length-(total-left),r=round(left);
   const side=(n,i)=>`<button type="button" class="challenges-pick" data-a="challenges_pick" data-v="${done.length}:${i}"><b>${esc(n)}</b><span class="s">${year(G,n)}</span></button>`;
   return `${head(esc(G.g),btn('go','Back','play'))}<p class="s challenges-top">${r}${left>2?`, ${inRound+1} of ${left/2}`:''}</p><p class="lead">Which album do you like more?</p>
-<div class="challenges-duo">${side(q[0],0)}<span class="s">or</span>${side(q[1],1)}</div><p class="challenges-links">${btn('challenges_quit','Stop and pick another group')}</p>`};
+<div class="challenges-duo">${side(q[0],0)}<span class="s">or</span>${side(q[1],1)}</div><p class="challenges-links">${btn('challenges_stop',sure?'Tap again to stop':'Stop and pick another group')}</p>`};
 
 SCR['x-challenges']=()=>{const k=cur();return [!k?picker():k.done.length<k.c.field.length-1?match(k):result(k)]};
 // a physical double tap lands on the next screen’s button, so ignore very fast repeats
 let last=0;const fast=()=>Date.now()-last<350||!(last=Date.now());
 Object.assign(A,{
 challenges_start(g){if(fast())return 1;start(g);scrollTo(0,0)},
-challenges_quit(){st().cur=null},
+challenges_quit(){sure=false;st().cur=null},
+challenges_stop(){if(!sure){sure=true;return}sure=false;st().cur=null},
 challenges_pick(v){const k=cur(),[n,i]=String(v).split(':').map(Number);if(!k||n!==k.done.length||n>=k.c.field.length-1||(i!==0&&i!==1)||fast())return 1;
   k.c.picks.push(i);const r=run(k.c);
   if(r.done.length===k.c.field.length-1){const w=r.q[0];st().past[k.G.g]=[{w,beat:r.done.filter(m=>m.w===w).map(m=>m.l)},...past(k.G.g)].slice(0,6)}}

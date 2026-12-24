@@ -1,0 +1,20 @@
+.party-h{margin:28px 0 8px;font-size:20px}
+.party-groups{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:14px 0 4px}
+.party-groups button{flex:none;min-height:44px;min-width:44px;color:var(--soft);font-weight:500}
+.party-groups button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ink)}
+.party-clock{font-size:80px;font-weight:600;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;padding-top:12px}
+.party-mid{text-align:center}
+.party-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:18px 0 8px;border-bottom:1px solid var(--line)}
+.party-picks button{min-height:48px;display:grid;place-items:center}
+.party-picks svg{width:100%;max-width:44px;height:44px}
+.party-feed{list-style:none;margin:0 0 8px;padding:0;min-height:120px}
+.party-feed li{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--line)}
+.party-feed svg{width:30px;height:30px;flex:none}
+.party-feed b{flex:1;min-width:0;overflow-wrap:anywhere}
+.party-row{display:flex;justify-content:space-between;gap:16px;padding:6px 0 10px}
+.party-row button{min-height:44px}
+.party-stars{display:flex;justify-content:center;gap:4px;padding:12px 0}
+.party-stars button{min-width:48px;min-height:52px;font-size:36px}
+.party-gap{margin-top:20px}
+.party-got{flex:none;letter-spacing:1px}
+.party-line{overflow-wrap:anywhere}
