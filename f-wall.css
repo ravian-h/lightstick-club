@@ -1,19 +1,21 @@
+.wall-theme{margin:16px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wall-theme h2{margin:4px 0;font-size:24px}
+.wall-theme p{margin:0}
 .wall-l{display:block;margin:8px 0 4px;font-weight:600}
-#f-wall_t{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-bottom:12px}
+#f-wall_t,#f-wall_e{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-bottom:12px;background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:12px 0;color:var(--ink);font:inherit}
 .wall-pick{display:flex;align-items:center;justify-content:center;position:relative;box-sizing:border-box;min-height:48px;cursor:pointer}
 .wall-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 .wall-pick:focus-within{outline:2px solid var(--ink);outline-offset:3px}
 .wall-h{margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
 .wall-h .s{font-weight:400;font-size:14px}
-.wall-list{list-style:none;margin:0;padding:0}
-.wall-post{padding:16px 0;border-bottom:1px solid var(--line)}
-.wall-post:last-child{border-bottom:0}
-.wall-tl{display:block;width:min(230px,70vw);margin:0 auto}
-.wall-cap{margin:12px 0 0;overflow-wrap:anywhere}
-.wall-by{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px}
-.wall-by>button{min-height:44px}
-.wall-marks{display:flex}
-button.wall-mark{width:44px;height:44px;padding:9px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer}
+.wall-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:start}
+.wall-post{min-width:0;padding:12px 0;text-align:left}
+.wall-tl{display:block;width:100%}
+.wall-tl .tl{width:100%}
+.wall-cap{margin:8px 0 0;font-size:14px;overflow-wrap:anywhere}
+.wall-who{margin:4px 0 0;overflow-wrap:anywhere}
+.wall-post>button{min-height:44px;min-width:44px;padding-left:0;text-align:left}
+.wall-marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+button.wall-mark{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:72px;padding:8px 2px;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 button.wall-mark[aria-pressed=true]{border-bottom-color:var(--ink)}
-.wall-mark svg{display:block;width:26px;height:26px;overflow:visible}
-.x-wall input:not([type=file]){background:none;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:12px 0;color:var(--ink);font:inherit;width:100%}
+.wall-mark svg{display:block;width:32px;height:32px;overflow:visible}
