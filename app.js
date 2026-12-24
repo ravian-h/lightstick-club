@@ -345,7 +345,7 @@ document.addEventListener('pointermove',e=>{const t=e.target.closest?.('.tilt');
 
 /* ---------- Start ---------- */
 
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&SCR[d.scr])S={...fresh(),...d,play:null};if(S.scr==='game')S.scr='play'}catch(e){console.error(e)}
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&SCR[d.scr])S={...fresh(),...d,play:null,cm:d.col?d.cm:'set'};if(S.scr==='game')S.scr='play'}catch(e){console.error(e)}
 if(!S.club&&['club','disc','chats','cards','me','fan','talk','play'].includes(S.scr))S.scr=S.me?'start':'welcome';
 render();for(const id in S.fr)if(S.fr[id]==='sent')wait(id);arrive();lateJoin();
 Promise.all(['84px "Bagel Fat One"','700 26px Gaegu'].map(f=>document.fonts?.load(f))).then(()=>soft(),()=>{});
