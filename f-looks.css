@@ -1,0 +1,6 @@
+.looks{border-top:1px solid var(--line);margin-top:16px;padding:6px 0 12px}
+.looks-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}
+.looks-bar button{min-height:44px}
+.looks-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:12px 10px;padding-top:10px}
+.looks-row button{display:block;padding:0 0 6px;min-width:44px;min-height:44px;border-bottom:2px solid transparent}
+.looks-row button[aria-pressed=true]{border-bottom-color:var(--ink)}

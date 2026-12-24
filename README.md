@@ -26,6 +26,7 @@ On an iPhone, open the link in Safari, tap **Share** and then **Add to Home Scre
 - `art.js`: draws the photocards, stickers, toploaders and collectible cards
 - `play.js`: the questions and songs in the games
 - `cards.js`: the card list: 36 groups, their members and their albums. Facts checked with Wikidata and Wikipedia; it has the normal album cards only, one per member per album
+- `features.js` and `f-*.js` with `f-*.css`: one extra feature per pair (polls, photo wall, countdowns, song of the day, bingo, album bracket, which came first, Hangul, role quiz, binder, trade checklist and log, badges, saved looks, conversation starters). Each adds itself through `App` in `app.js`
 - `sw.js`: keeps the app available offline
 
 ## Before real people can use it

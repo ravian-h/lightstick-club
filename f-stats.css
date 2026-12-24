@@ -1,0 +1,8 @@
+.stats-entry,.stats-row{text-align:left}
+.stats-row>div{flex:1;min-width:0}
+.stats-bar{display:block;height:2px;background:var(--line);margin-top:8px}
+.stats-bar>i{display:block;height:100%;background:var(--ink)}
+.stats-pick .chips{padding:10px 0 4px}
+.stats-wall button .tl{opacity:.35}
+.stats-wall button.on .tl{opacity:1;outline:3px solid var(--ink);outline-offset:3px;border-radius:9px}
+.stats-wall .n .s{display:block;font-size:13px}

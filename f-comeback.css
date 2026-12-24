@@ -1,0 +1,16 @@
+.comeback-form{display:grid;gap:12px;justify-items:start;padding:8px 0 20px}
+.comeback-form>.wide{width:100%}
+.comeback-field{display:grid;width:100%;min-width:0;border-bottom:1px solid var(--ink)}
+.comeback-field:focus-within{box-shadow:0 1px var(--ink)}
+.comeback-field input{width:100%;min-width:0;min-height:44px;background:none;border:0;border-radius:0;padding:8px 0;color:var(--ink);font:inherit;outline:none}
+.comeback-field input[type=date]{color-scheme:light dark}
+.comeback-yearly,.comeback-past{min-height:44px}
+.comeback-list{border-top:1px solid var(--line)}
+.comeback-n{flex:none;width:56px;display:grid;justify-items:start;line-height:1.1}
+.comeback-n b{font-size:26px;font-variant-numeric:tabular-nums}
+.comeback-old{color:color-mix(in srgb,var(--ink) 65%,var(--bg))}
+.comeback-row .txt{min-height:44px}
+.comeback-empty{padding:16px 0}
+.comeback-slot{text-align:left}
+.comeback-slot>div,.comeback-row>div{min-width:0;overflow-wrap:anywhere}
+.comeback-row>div{flex:1}

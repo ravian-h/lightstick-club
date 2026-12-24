@@ -1,0 +1,10 @@
+.badges-row .badges-peek{display:flex;margin-left:auto;flex:none}
+.badges-row .badges-peek i{width:30px;height:30px}
+.badges-row .txt{flex:none}
+.badges-peek svg,.badges-list svg{display:block;width:100%;height:100%;overflow:visible}
+.badges-list{list-style:none;margin:0;padding:0}
+.badges-list li{display:flex;align-items:center;gap:16px;padding:14px 4px;border-top:1px solid var(--line)}
+.badges-list i{width:52px;height:52px;flex:none}
+.badges-list div{min-width:0}
+.badges-list b,.badges-list .s{display:block}
+.badges-off i{filter:grayscale(1);opacity:.28}

@@ -1,6 +1,6 @@
 // Stores only the app itself, never profiles or messages.
-const CACHE = 'lightstick-v5';
-const FILES = ['./', 'style.css', 'art.js', 'play.js', 'cards.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'lightstick-v6';
+const FILES = ['./', 'style.css', 'art.js', 'play.js', 'cards.js', 'features.js', 'f-quiz.js', 'f-quiz.css', 'f-vote.js', 'f-vote.css', 'f-challenges.js', 'f-challenges.css', 'f-stats.js', 'f-stats.css', 'f-comeback.js', 'f-comeback.css', 'f-mood.js', 'f-mood.css', 'f-notes.js', 'f-notes.css', 'f-badges.js', 'f-badges.css', 'f-wishlist.js', 'f-wishlist.css', 'f-looks.js', 'f-looks.css', 'app.js', 'f-wall.js', 'f-wall.css', 'f-era.js', 'f-era.css', 'f-bingo.js', 'f-bingo.css', 'f-hangul.js', 'f-hangul.css', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('lightstick-') && k !== CACHE).map(k => caches.delete(k))))

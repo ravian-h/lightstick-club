@@ -41,7 +41,7 @@ const CREW={t:['t1','t2','t3','t4'],18:['a1','a2','a3','a4']},VIA={t3:'t2',t4:'t
 
 /* ---------- State ---------- */
 const plain=()=>({art:'sky',sig:'',st:[]});
-const fresh=()=>({scr:'welcome',step:1,g:'13',me:null,look:plain(),gifts:[],f:{},club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',fan:'',back:['club',''],col:{},won:{},day:0,chal:false,played:false,play:null,tg:'Cute',ret:'',seg:'swipe',cm:'set',pk:null,have:[],want:[],ans:'',err:'',tray:'stickers',lc:'pink',first:false});
+const fresh=()=>({scr:'welcome',step:1,g:'13',me:null,look:plain(),gifts:[],f:{},club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',fan:'',back:['club',''],col:{},won:{},day:0,chal:false,played:false,play:null,tg:'Cute',ret:'',seg:'swipe',cm:'set',pk:null,fx:{},have:[],want:[],ans:'',err:'',tray:'stickers',lc:'pink',first:false});
 // Extra decorations for the example fans: a sleeve, and a snowflake (x, y, size, turn)
 const EXTRA={t1:['',88,62,20,8],t2:['blue',84,50,20,-8],t3:['glit',82,34,20,10],t4:['pink',84,72,24,8],t5:['lilac'],a1:['lilac',84,30,20,8],a2:['black',84,72,22,-8],a3:['',84,60,20,10],a4:['blue',18,40,20,-8],a6:['check'],a7:['pink'],a9:['holo']};for(const id in EXTRA){const x=P.find(x=>x.id===id),[fr,...p]=EXTRA[id];x.fr=fr;if(p.length)x.st.push(s('snow',...p))}
 let S=fresh(),epoch=0,typing={},toastT,sheet=null,sel=-1,hist=[],choice='bow',live='',move=null,swipe=null,pend=false,lastKey='',lastFoot=null;
@@ -138,14 +138,17 @@ wipe:()=>`${h('Delete everything?')}<p>Your profile, toploader, cards, photos an
 const quote=t=>{const[a,id,i]=t.split(':');return a==='q'?who(id).ans:a==='p'?who(id).pr[i][1]:''};
 
 /* ---------- Drawing the screen ---------- */
+const slots={}; // extra blocks that features add at the end of a screen
+// a feature with broken saved data must never lock someone out
+function screen(){try{return SCR[S.scr]()}catch(e){if(!S.scr.startsWith('x-'))throw e;console.error(e);S.scr='club';toast('That page didn’t open. Try again.');return SCR.club()}}
 const TABS=[['club','Club'],['disc','Discover'],['chats','Chats'],['cards','Cards'],['me','You']];
 function render(){
   if(swipe||move){pend=true;return}
   const key=[S.scr,S.step,S.talk,S.seg,S.fan,S.play?.i,S.play?.end,S.pk?.g,S.pk?.a].join('|'),same=key===lastKey,a=document.activeElement,b=$('scr'),y=b.scrollTop;
   const q=!a||a===document.body||a.closest('dialog')?'':a.id?'#'+CSS.escape(a.id):a.dataset.st!==undefined?`[data-st="${a.dataset.st}"]`:a.dataset.a?`[data-a="${a.dataset.a}"][data-v="${CSS.escape(a.dataset.v||'')}"]`:'';
-  const[body,foot='']=SCR[S.scr]();b.className='scr '+S.scr;b.innerHTML=body;paint(b);
+  const[body0,foot='']=screen(),body=body0+(slots[S.scr]||[]).map(f=>{try{return f()||''}catch(e){console.error(e);return ''}}).join('');b.className='scr '+S.scr;b.innerHTML=body;paint(b);
   if(foot!==lastFoot||!same){$('foot').innerHTML=foot;$('foot').hidden=!foot;lastFoot=foot;if(S.scr==='talk')$('f-draft').value=S.f.draft||''}
-  const on=TABS.some(t=>t[0]===S.scr)||S.scr==='fan'||S.scr==='play',u=k=>Object.keys(S.un).some(x=>S.un[x]&&x[0]===k),n={club:u('c')||S.club?.req.some(ok),disc:u('r'),chats:u('p'),me:S.gifts.length};
+  const on=TABS.some(t=>t[0]===S.scr)||S.scr==='fan'||S.scr==='play'||S.scr.startsWith('x-'),u=k=>Object.keys(S.un).some(x=>S.un[x]&&x[0]===k),n={club:u('c')||S.club?.req.some(ok),disc:u('r'),chats:u('p'),me:S.gifts.length};
   $('nav').hidden=!on;$('nav').innerHTML=on?TABS.map(([v,t])=>`<button type="button" data-a="go" data-v="${v}" ${S.scr===v||(v==='club'&&S.scr==='play')?'aria-current="page"':''}>${t}${n[v]?'<i class="dot" title="New"></i>':''}</button>`).join(''):'';
   b.scrollTop=S.scr==='talk'?1e6:same?y:0;
   if(lastKey){const e=same&&q?document.querySelector('#app '+q):null;if(e){if(e!==document.activeElement)e.focus({preventScroll:true})}else if(!same)b.querySelector('h1')?.focus({preventScroll:true})}
@@ -174,7 +177,7 @@ function arrive(){if(!S.club?.own||S.club.req.length)return;const x=CREW[pg()].f
 function lateJoin(){const x=CREW[pg()][3];if(S.club&&!S.club.own&&!inClub(x)&&ok(x))later(5000,()=>{if(!S.club||inClub(x)||!ok(x))return;joinIn(x);toast(`${who(x).nick} joined, through ${who(VIA[x]).nick}`);soft()})}
 function block(id){if(!S.bl.includes(id))S.bl.push(id);const k='p:'+id;delete S.ms[k];delete S.un[k];delete S.fr[id];delete S.sw[id];if(S.club){S.club.mem=S.club.mem.filter(x=>x!==id);S.club.req=S.club.req.filter(x=>x!==id)}
   if(S.scr==='talk'&&S.talk===k){S.scr='chats';S.talk=''}if(S.scr==='fan'&&S.fan===id)S.scr=S.back[0]==='talk'&&S.back[1]===k?'chats':S.back[0],S.talk=S.scr==='talk'?S.back[1]:''}
-function quiet(){epoch++;typing={};Object.assign(S,{club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',ans:'',err:'',seg:'swipe',gifts:[],play:null,played:false})}
+function quiet(){epoch++;delete S.fx.vote;delete S.fx.wishlist;typing={};Object.assign(S,{club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',ans:'',err:'',seg:'swipe',gifts:[],play:null,played:false})}
 
 /* ---------- Decorating ---------- */
 const mark=()=>{hist.push(JSON.stringify([S.look,S.gifts]));if(hist.length>40)hist.shift()};
@@ -357,9 +360,15 @@ SCR.pick=()=>{if(!S[S.cm])S.cm='have';const G=S.pk&&LIST.find(x=>x.g===S.pk.g),i
 Object.assign(A,{tgl(v){const o=S.cm==='have'?'want':'have';if(inList(o,v))return toast(`This card is on your ${o==='have'?'To trade':'Looking for'} list`);if(!inList(S.cm,v))S[S.cm].push(v);else if(S.pics?.includes(cardId(v))){pop('card:'+S[S.cm].find(x=>norm(x)===norm(v)));return 1}else S[S.cm]=S[S.cm].filter(x=>norm(x)!==norm(v))}});
 
 
+/* ---------- Features: each f-*.js file adds itself here ---------- */
+const App={get S(){return S},A,F,SCR,SHEET,P,CARDS,LIST,GROUPS,PICS,SETS,STK,
+$,esc,list,low,norm,btn,chip,head,tabs,thumb,tl,cc,pic,paint,render,soft,keep,toast,later,pop,close,who,crew,friends,msgs,say,teen,ok,isFriend,inClub,award,own,mark,put,onAlbum,cardsOf,sameCard,cardArt0,
+slot(scr,fn){(slots[scr]=slots[scr]||[]).push(fn)},store(k,d){let o=S.fx[k];if(!o||typeof o!=='object'||Array.isArray(o)!==Array.isArray(d))o=S.fx[k]=d;for(const i in d)if(o[i]==null||typeof o[i]!==typeof d[i]&&d[i]!==null)o[i]=d[i];return o}};
+for(const f of window.Features||[])try{f(App)}catch(e){console.error(e)}
+
 /* ---------- Start ---------- */
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&SCR[d.scr])S={...fresh(),...d,play:null,cm:d.col?d.cm:'set'};if(S.scr==='game')S.scr='play'}catch(e){console.error(e)}
-if(!S.club&&['club','disc','chats','cards','me','fan','talk','play','pick'].includes(S.scr))S.scr=S.me?'start':'welcome';
+if(!S.club&&['club','disc','chats','cards','me','fan','talk','play','pick'].includes(S.scr)||!S.club&&S.scr.startsWith('x-'))S.scr=S.me?'start':'welcome';
 render();for(const id in S.fr)if(S.fr[id]==='sent')wait(id);arrive();lateJoin();
 Promise.all(['84px "Bagel Fat One"','700 26px Gaegu'].map(f=>document.fonts?.load(f))).then(()=>soft(),()=>{});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(console.error);

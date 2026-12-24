@@ -1,0 +1,18 @@
+.vote-poll{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:grid;gap:10px}
+.vote-poll h2{overflow-wrap:anywhere;margin:0}
+.vote-opt{min-height:48px;padding:8px 18px;overflow-wrap:anywhere}
+.vote-res{display:grid;gap:4px;width:100%;text-align:left;min-height:48px;padding:4px 0}
+.vote-top{display:flex;justify-content:space-between;gap:12px}
+.vote-top b{overflow-wrap:anywhere;min-width:0;font-weight:500}
+.vote-res[aria-pressed=true] b{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.vote-bar{display:block;height:8px;background:var(--line)}
+.vote-bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.vote-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.vote-foot .txt{min-height:44px;min-width:44px;flex:none}
+.vote-add{margin-top:14px}
+.vote-new{padding-top:14px}
+.vote-new form{display:grid;gap:8px}
+.vote-new form .main{margin-top:12px}
+.vote-ideas{display:flex;flex-wrap:wrap;gap:0 20px}
+.vote-ideas button{min-height:44px;min-width:44px}
+.vote-cut{overflow-wrap:anywhere}

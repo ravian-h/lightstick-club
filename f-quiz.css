@@ -1,0 +1,7 @@
+.quiz-entry{text-align:left}
+.quiz-step{padding-top:14px}
+.quiz-q{padding:6px 0 14px}
+.quiz-opts{border-top:1px solid var(--line);margin-bottom:8px}
+.quiz-opt{text-align:left;min-height:60px}
+.quiz-h{padding:22px 0 6px}
+.quiz-note{padding:14px 0}
