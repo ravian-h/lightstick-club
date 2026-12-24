@@ -17,12 +17,14 @@ On an iPhone, open the link in Safari, tap **Share** and then **Add to Home Scre
 - **13 to 15 and 16 to 17:** clubs with friends, fandom groups, and private chat only with someone who gave you their friend code. No swiping.
 - **18+:** the same, plus swiping. If three people are waiting for a reply, you answer them first.
 - The age groups never see each other.
+- **Playing together:** a weekly club challenge and three small games with someone in your club. The first win in each game each day gives you a collectible card. Doubles can be swapped within the club. Cards can't be bought.
 
 ## Files
 
 - `index.html` and `style.css`: the page and how it looks
 - `app.js`: all the screens and what the buttons do
-- `art.js`: draws the photocards, stickers and toploaders
+- `art.js`: draws the photocards, stickers, toploaders and collectible cards
+- `play.js`: the questions and songs in the games
 - `sw.js`: keeps the app available offline
 
 ## Before real people can use it

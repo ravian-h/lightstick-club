@@ -1,6 +1,6 @@
 // Stores only the app itself, never profiles or messages.
-const CACHE = 'lightstick-v3';
-const FILES = ['./', 'style.css', 'art.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
+const CACHE = 'lightstick-v4';
+const FILES = ['./', 'style.css', 'art.js', 'play.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(ks => Promise.all(ks.filter(k => k.startsWith('lightstick-') && k !== CACHE).map(k => caches.delete(k))))
