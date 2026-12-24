@@ -1,5 +1,5 @@
--- Lightstick club: plak dit hele bestand in Supabase > SQL Editor en klik op Run.
--- Eenmalig uitvoeren in een nieuw, leeg project.
+-- Lightstick club: paste this whole file into Supabase > SQL Editor and click Run.
+-- Run it once, in a new, empty project.
 begin;
 
 create table public.clubs (
@@ -31,7 +31,7 @@ create table public.chat (
 create index on public.fans (club_id);
 create index on public.chat (club_id, at desc);
 
--- Hulpfuncties
+-- Helper functions
 create function public.my_club() returns uuid
 language sql stable security definer set search_path = ''
 as $$ select club_id from public.fans where id = auth.uid() $$;
@@ -45,7 +45,7 @@ create function public.make_code() returns text
 language sql volatile set search_path = ''
 as $$ select upper(right(replace(gen_random_uuid()::text, '-', ''), 10)) $$;
 
--- Rechten: standaard niets, daarna alleen wat de app nodig heeft
+-- Permissions: nothing by default, then only what the app needs
 alter table public.clubs enable row level security;
 alter table public.fans enable row level security;
 alter table public.chat enable row level security;
@@ -65,7 +65,7 @@ create policy "in eigen club schrijven" on public.chat for insert to authenticat
 create policy "bericht verwijderen" on public.chat for delete to authenticated using (
   club_id = (select public.my_club()) and (uid = (select auth.uid()) or (select public.is_boss())));
 
--- Acties op clubs lopen alleen via deze functies
+-- Club actions only go through these functions
 create function public.create_club(club_name text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare c uuid;

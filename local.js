@@ -1,8 +1,8 @@
-// Proefversie zonder inloggen: zolang config.js leeg is, bewaart de app alles op dit toestel.
-// Dit bestand doet de paar databasefuncties na die app.js gebruikt.
+// Trial version without login: while config.js is empty, the app keeps everything on this device.
+// This file imitates the few database functions that app.js uses.
 window.localDb = () => {
   const KEY = 'lightstick-lokaal', ME = 'ik', CLUB = 'lokaal';
-  const empty = () => ({ fans: [], chat: [], clubs: [{ id: CLUB, name: 'Mijn club', code: '', created_by: ME }] });
+  const empty = () => ({ fans: [], chat: [], clubs: [{ id: CLUB, name: 'My club', code: '', created_by: ME }] });
   let data = empty(), notify = () => {};
   try { data = { ...data, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) { console.error(e); }
   const save = () => localStorage.setItem(KEY, JSON.stringify(data));

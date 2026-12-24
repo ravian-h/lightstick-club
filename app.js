@@ -2,13 +2,13 @@
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const GROUPS=['BTS','BLACKPINK','Stray Kids','TWICE','SEVENTEEN','NewJeans','aespa','ATEEZ','ENHYPEN','LE SSERAFIM','IVE','TXT','ITZY','(G)I-DLE','NCT','EXO','Red Velvet','BABYMONSTER','ILLIT','RIIZE'];
-const COLORS=[['#ff8fb8','roze'],['#ffe14d','geel'],['#7fe3d0','mint'],['#8fc9ff','lichtblauw'],['#c9b0ff','lila'],['#ff9d6b','oranje'],['#b9f06a','limoen'],['#ffffff','wit']];
+const COLORS=[['#ff8fb8','pink'],['#ffe14d','yellow'],['#7fe3d0','mint'],['#8fc9ff','light blue'],['#c9b0ff','lilac'],['#ff9d6b','orange'],['#b9f06a','lime'],['#ffffff','white']];
 const TABS=['vrienden','chat','kaarten'];
 const cfg=window.CONFIG||{},local=!cfg.url||!cfg.key;
 let sb,uid=null,me=null,club=null,fans={},msgs=[],channel=null,view='',loadNo=0,timer;
 const arr=v=>Array.isArray(v)?v.map(String):[];
 const col=f=>COLORS.some(c=>c[0]===f?.color)?f.color:COLORS[0][0];
-const nick=id=>String(fans[id]?.nick||'Iemand');
+const nick=id=>String(fans[id]?.nick||'Someone');
 const norm=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
 
@@ -18,9 +18,9 @@ $('colors').innerHTML=COLORS.map(([c,n],i)=>`<label><input type="radio" name="co
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('install').hidden=true;
 
 function note(t){$('note').textContent=t||'';$('note').hidden=!t}
-const ERR=[[/invalid login credentials/i,'E-mailadres of wachtwoord klopt niet.'],[/already registered/i,'Er bestaat al een account met dit e-mailadres. Log in.'],[/password/i,'Kies een sterker wachtwoord van minstens 8 tekens.'],[/rate limit|too many/i,'Te veel pogingen. Wacht even en probeer het opnieuw.'],[/CODE_ONBEKEND/,'Deze clubcode bestaat niet. Controleer de code.'],[/CLUB_VOL/,'Deze club zit vol.'],[/AL_IN_CLUB/,'Je zit al in een club.'],[/fetch|network/i,'Geen verbinding. Controleer je internet en probeer het opnieuw.']];
-function fail(e){console.error(e);note(ERR.find(x=>x[0].test(e?.message||''))?.[1]||'Dat is niet gelukt. Probeer het zo nog eens.')}
-// Voert een databaseactie uit en geeft true terug als die gelukt is
+const ERR=[[/invalid login credentials/i,'Email address or password is wrong.'],[/already registered/i,'There’s already an account with this email address. Log in instead.'],[/password/i,'Choose a stronger password of at least 8 characters.'],[/rate limit|too many/i,'Too many attempts. Wait a moment and try again.'],[/CODE_ONBEKEND/,'This club code doesn’t exist. Check the code.'],[/CLUB_VOL/,'This club is full.'],[/AL_IN_CLUB/,'You’re already in a club.'],[/fetch|network/i,'No connection. Check your internet and try again.']];
+function fail(e){console.error(e);note(ERR.find(x=>x[0].test(e?.message||''))?.[1]||'That didn’t work. Try again in a moment.')}
+// Runs a database action and returns true if it worked
 async function run(q){try{const{error}=await q;if(error)throw error;note('');return true}catch(e){fail(e);return false}}
 async function read(q){const{data,error}=await q;if(error)throw error;return data}
 async function busy(form,fn){const b=[...form.querySelectorAll('button')];b.forEach(x=>x.disabled=true);try{return await fn()}finally{b.forEach(x=>x.disabled=false)}}
@@ -32,26 +32,26 @@ const stick=c=>`<svg viewBox="0 0 92 170" aria-hidden="true"><circle cx="46" cy=
 
 function drawFans(){
   const ids=Object.keys(fans).sort((a,b)=>(b===uid)-(a===uid)||nick(a).localeCompare(nick(b))),others=ids.length-(fans[uid]?1:0);
-  $('say').textContent=!uid?'Log in om de zaal binnen te gaan.':!me?'Kies je bias en je lightstick.':!club?'Start een club of doe mee met je vrienden.':others?`Je staat hier met ${others} ${others===1?'vriend':'vrienden'}. Tik op een lightstick om te zwaaien.`:local?'Je staat vooraan in je eigen zaal.':'Je staat vooraan. Nodig nu je vrienden uit.';
-  $('sticks').innerHTML=(ids.length?ids:[null]).map(id=>`<button class="stick" ${id?`data-wave="${esc(id)}"`:'data-new'} aria-label="${id?(id===uid?'Jouw profiel':'Zwaai naar '+esc(nick(id))):'Jouw lightstick'}">${stick(id?col(fans[id]):COLORS[0][0])}<span>${id?esc(id===uid?'Jij':nick(id)):'Jij?'}</span></button>`).join('');
+  $('say').textContent=!uid?'Log in to enter the venue.':!me?'Pick your bias and your lightstick.':!club?'Start a club or join your friends.':others?`You’re here with ${others} ${others===1?'friend':'friends'}. Tap a lightstick to wave.`:local?'You’re front row at your own show.':'You’re in the front row. Now invite your friends.';
+  $('sticks').innerHTML=(ids.length?ids:[null]).map(id=>`<button class="stick" ${id?`data-wave="${esc(id)}"`:'data-new'} aria-label="${id?(id===uid?'Your profile':'Wave at '+esc(nick(id))):'Your lightstick'}">${stick(id?col(fans[id]):COLORS[0][0])}<span>${id?esc(id===uid?'You':nick(id)):'You?'}</span></button>`).join('');
   const my=arr(me?.groups).map(norm),boss=club?.created_by===uid;
   $('fans').innerHTML=ids.map(id=>{const f=fans[id],g=arr(f.groups),n=id===uid?0:g.filter(x=>my.includes(norm(x))).length;
-    return `<article class="fan"><div class="face" style="background:${col(f)}"><b>${esc([...nick(id)][0].toUpperCase())}</b><span>${id===uid?'Jij':n?n+(n===1?' groep samen':' groepen samen'):''}</span></div><div class="txt"><h3>${esc(nick(id))}</h3>${f.bias?`<p>Bias: ${esc(f.bias)}</p>`:''}${f.song?`<p class="dim">Luistert naar ${esc(f.song)}</p>`:''}<div class="tags">${g.map(x=>`<span class="${id!==uid&&my.includes(norm(x))?'same':''}">${esc(x)}</span>`).join('')}</div></div>${id!==uid?`<button data-wave="${esc(id)}">Zwaai</button>${boss?`<button class="plain" data-kick="${esc(id)}">Haal uit club</button>`:''}`:''}</article>`}).join('');
+    return `<article class="fan"><div class="face" style="background:${col(f)}"><b>${esc([...nick(id)][0].toUpperCase())}</b><span>${id===uid?'You':n?n+(n===1?' group in common':' groups in common'):''}</span></div><div class="txt"><h3>${esc(nick(id))}</h3>${f.bias?`<p>Bias: ${esc(f.bias)}</p>`:''}${f.song?`<p class="dim">Listening to ${esc(f.song)}</p>`:''}<div class="tags">${g.map(x=>`<span class="${id!==uid&&my.includes(norm(x))?'same':''}">${esc(x)}</span>`).join('')}</div></div>${id!==uid?`<button data-wave="${esc(id)}">Wave</button>${boss?`<button class="plain" data-kick="${esc(id)}">Remove from club</button>`:''}`:''}</article>`}).join('');
   $('clubname').textContent=club?.name||'';$('clubcode').textContent=club?.code||'';$('newcode').hidden=!boss;
 }
 function drawCards(){
-  for(const k of ['have','want'])$('l-'+k).innerHTML=arr(me?.[k]).map((c,i)=>`<li class="row"><span>${esc(c)}</span><button data-del="${k}" data-i="${i}" aria-label="Verwijder ${esc(c)}">Verwijder</button></li>`).join('')||'<li class="dim">Nog geen kaarten.</li>';
+  for(const k of ['have','want'])$('l-'+k).innerHTML=arr(me?.[k]).map((c,i)=>`<li class="row"><span>${esc(c)}</span><button data-del="${k}" data-i="${i}" aria-label="Remove ${esc(c)}">Remove</button></li>`).join('')||'<li class="dim">No cards yet.</li>';
   const out=[],h=arr(me?.have).map(norm),w=arr(me?.want).map(norm);
   for(const id in fans){if(id===uid)continue;
     const get=arr(fans[id].have).filter(c=>w.includes(norm(c))),give=arr(fans[id].want).filter(c=>h.includes(norm(c)));
-    if(get.length||give.length)out.push([get.length&&give.length?0:1,`<li><h3>${esc(nick(id))}</h3>${get.length?`<p>Heeft voor jou: ${esc(get.join('; '))}</p>`:''}${give.length?`<p>Zoekt van jou: ${esc(give.join('; '))}</p>`:''}</li>`]);}
-  $('deals').innerHTML=out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')||'<li class="dim">Nog geen match. Zet je kaarten hieronder en laat je vrienden hetzelfde doen.</li>';
+    if(get.length||give.length)out.push([get.length&&give.length?0:1,`<li><h3>${esc(nick(id))}</h3>${get.length?`<p>Has for you: ${esc(get.join('; '))}</p>`:''}${give.length?`<p>Wants from you: ${esc(give.join('; '))}</p>`:''}</li>`]);}
+  $('deals').innerHTML=out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')||'<li class="dim">No match yet. Add your cards below and get your friends to do the same.</li>';
 }
 function drawChat(){
   const l=$('log'),end=l.scrollHeight-l.scrollTop-l.clientHeight<80,boss=club?.created_by===uid;
-  l.innerHTML=msgs.map(m=>{const t=new Date(m.at).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-    if(m.to_uid)return `<p class="wave">${esc(nick(m.uid))} zwaait naar ${esc(nick(m.to_uid))}</p>`;
-    return `<div class="msg ${m.uid===uid?'me':''}"><small>${esc(m.uid===uid?'Jij':nick(m.uid))}, ${esc(t)}${m.uid===uid||boss?`<button data-rm="${esc(m.id)}">Verwijder</button>`:''}</small><p style="background:${col(fans[m.uid])}">${esc(m.text)}</p></div>`}).join('')||'<p class="dim">Nog geen berichten. Vertel welk nummer je vandaag op repeat hebt.</p>';
+  l.innerHTML=msgs.map(m=>{const t=new Date(m.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    if(m.to_uid)return `<p class="wave">${esc(nick(m.uid))} waves at ${esc(nick(m.to_uid))}</p>`;
+    return `<div class="msg ${m.uid===uid?'me':''}"><small>${esc(m.uid===uid?'You':nick(m.uid))}, ${esc(t)}${m.uid===uid||boss?`<button data-rm="${esc(m.id)}">Delete</button>`:''}</small><p style="background:${col(fans[m.uid])}">${esc(m.text)}</p></div>`}).join('')||'<p class="dim">No messages yet. Share the song you have on repeat today.</p>';
   if(end)l.scrollTop=1e9;
 }
 const draw=()=>{drawFans();drawCards();drawChat()};
@@ -65,7 +65,7 @@ function listen(){
     .on('postgres_changes',{event:'*',schema:'public',table:'chat'},ping)
     .subscribe();
 }
-// Haalt alles opnieuw op. De database bepaalt zelf wat deze gebruiker mag zien.
+// Fetches everything again. The database decides what this user may see.
 async function load(){
   if(!uid)return;
   const no=++loadNo,who=uid;
@@ -109,7 +109,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(d.wave)wave(d.wave);
   else if('new' in d){if(uid)openProfile()}
   else if(d.rm){if(await run(sb.from('chat').delete().eq('id',d.rm)))load()}
-  else if(d.kick){if(confirm(`${nick(d.kick)} uit de club halen? De club krijgt dan ook een nieuwe code.`)&&await run(sb.rpc('remove_member',{member:d.kick})))load()}
+  else if(d.kick){if(confirm(`Remove ${nick(d.kick)} from the club? The club also gets a new code.`)&&await run(sb.rpc('remove_member',{member:d.kick})))load()}
   else if(d.del){const c=arr(me?.[d.del])[+d.i];setCards(d.del,arr(me?.[d.del]).filter(x=>x!==c))}
 });
 $('edit').onclick=openProfile;
@@ -124,18 +124,18 @@ $('prof').onsubmit=e=>{e.preventDefault();const n=$('p-nick').value.trim();if(!n
 $('login').onsubmit=e=>{e.preventDefault();const up=e.submitter?.value==='up',cred={email:$('email').value.trim(),password:$('pass').value};
   busy($('login'),async()=>{try{
     const{data,error}=await(up?sb.auth.signUp(cred):sb.auth.signInWithPassword(cred));if(error)throw error;
-    $('pass').value='';note(up&&!data.session?'Controleer je e-mail om je account te bevestigen en log daarna in.':'');
+    $('pass').value='';note(up&&!data.session?'Check your email to confirm your account, then log in.':'');
   }catch(x){fail(x)}})};
 $('guest').onclick=()=>busy($('login'),()=>run(sb.auth.signInAnonymously()));
 $('join').onsubmit=e=>{e.preventDefault();busy($('join'),async()=>{if(await run(sb.rpc('join_club',{club_code:$('code').value}))){store.set('invite');$('code').value='';await load();show('vrienden')}})};
 $('create').onsubmit=e=>{e.preventDefault();busy($('create'),async()=>{if(await run(sb.rpc('create_club',{club_name:$('cname').value.trim()}))){store.set('invite');$('cname').value='';await load();show('vrienden')}})};
-$('invite').onclick=async()=>{const url=location.href.split('#')[0]+'#'+club.code,text=`Kom bij ${club.name} op Lightstick club! Code: ${club.code}`;
+$('invite').onclick=async()=>{const url=location.href.split('#')[0]+'#'+club.code,text=`Join ${club.name} on Lightstick club! Code: ${club.code}`;
   if(navigator.share){try{await navigator.share({title:'Lightstick club',text,url});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(text+' '+url);note('Uitnodiging gekopieerd. Plak hem in een bericht aan je vrienden.')}catch{note('Stuur je vrienden deze link: '+url)}};
-$('newcode').onclick=async()=>{if(confirm('Een nieuwe code maken? De oude uitnodiging werkt dan niet meer.')&&await run(sb.rpc('new_code')))load()};
-$('leave').onclick=async()=>{if(confirm('Wil je deze club verlaten? Als jij het laatste lid bent, wordt de club met de chat verwijderd.')&&await run(sb.rpc('leave_club')))load()};
+  try{await navigator.clipboard.writeText(text+' '+url);note('Invitation copied. Paste it in a message to your friends.')}catch{note('Send your friends this link: '+url)}};
+$('newcode').onclick=async()=>{if(confirm('Make a new code? The old invitation will stop working.')&&await run(sb.rpc('new_code')))load()};
+$('leave').onclick=async()=>{if(confirm('Leave this club? If you’re the last member, the club and its chat are deleted.')&&await run(sb.rpc('leave_club')))load()};
 $('logout').onclick=()=>run(sb.auth.signOut({scope:'local'}));
-$('wipe').onclick=async()=>{if(confirm('Je account, profiel en berichten definitief verwijderen? Dit kan niet ongedaan worden gemaakt.')&&await run(sb.rpc('delete_account')))await sb.auth.signOut({scope:'local'})};
+$('wipe').onclick=async()=>{if(confirm('Permanently delete your account, profile and messages? This can’t be undone.')&&await run(sb.rpc('delete_account')))await sb.auth.signOut({scope:'local'})};
 $('send').onsubmit=async e=>{e.preventDefault();const text=$('draft').value.trim();if(!text)return;$('draft').value='';
   if(await run(sb.from('chat').insert({club_id:club.id,uid,text}))){await load();$('log').scrollTop=1e9}else if(!$('draft').value)$('draft').value=text};
 for(const k of ['have','want'])$('f-'+k).onsubmit=e=>{e.preventDefault();const i=$('i-'+k),c=i.value.trim();if(!c)return;
@@ -149,7 +149,7 @@ const code=location.hash.slice(1).toUpperCase();
 if(/^[A-F0-9]{10}$/.test(code)){store.set('invite',code);history.replaceState(null,'',location.pathname)}
 show('vrienden');
 $('trial').hidden=!local;$('clubbox').hidden=local;$('logout').hidden=local;
-if(!local&&!window.supabase){setView('none');note('De app kan niet laden. Controleer je internet en open hem opnieuw.')}
+if(!local&&!window.supabase){setView('none');note('The app can’t load. Check your internet and open it again.')}
 else{sb=local?localDb():supabase.createClient(cfg.url,cfg.key);sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>session(s)))}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(console.error);
 }

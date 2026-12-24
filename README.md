@@ -1,22 +1,22 @@
 # Lightstick club
 
-Kpop-app voor een vriendengroep: fanprofielen, groepschat en photocards ruilen. De app draait op GitHub Pages en bewaart gegevens in Supabase.
+Kpop app for a group of friends: fan profiles, group chat and photocard trading. The app runs on GitHub Pages and stores its data in Supabase.
 
-Zolang `config.js` leeg is, draait de app als proefversie: zonder inloggen, met alle gegevens alleen op het eigen toestel.
+While `config.js` is empty, the app runs as a trial version: no login, and all data stays on your own device.
 
-## Database koppelen
+## Connect the database
 
-1. Maak een account en een nieuw, leeg project op https://supabase.com.
-2. Open **SQL Editor**, plak de inhoud van `supabase.sql` en klik op **Run**.
-3. Open de instellingen van **Authentication**, kies de provider **Email** en zet **Confirm email** uit. Supabase stuurt met de standaardinstellingen geen bevestigingsmails naar je vrienden. Zet het minimum voor wachtwoorden op 8 tekens.
-4. Wil je meedoen zonder account toestaan, zet dan **Anonymous sign-ins** aan.
-5. Zoek de **Project URL** en de **publishable key** (of `anon` key) op en zet ze in `config.js`.
+1. Create an account and a new, empty project at https://supabase.com.
+2. Open **SQL Editor**, paste the contents of `supabase.sql` and click **Run**.
+3. Open the **Authentication** settings, choose the **Email** provider and turn off **Confirm email**. With the default settings, Supabase doesn't send confirmation emails to your friends. Set the minimum password length to 8 characters.
+4. To let people join without an account, turn on **Anonymous sign-ins**.
+5. Find the **Project URL** and the **publishable key** (or `anon` key) and put them in `config.js`.
 
-De publishable key mag openbaar zijn: de regels in `supabase.sql` beschermen de gegevens. Zet nooit een `secret` of `service_role` key in deze map.
+The publishable key may be public: the rules in `supabase.sql` protect the data. Never put a `secret` or `service_role` key in this folder.
 
-## Goed om te weten
+## Good to know
 
-- Zonder eigen mailserver is er geen "wachtwoord vergeten". E-mailadressen worden ook niet gecontroleerd.
-- De beheerder van het Supabase-project kan profielen, chats en e-mailadressen inzien.
-- Wie de link heeft, kan een account maken, maar ziet zonder clubcode geen clubs of chats.
-- Er zijn geen pushmeldingen.
+- Without your own mail server there is no "forgot password". Email addresses aren't verified either.
+- Whoever runs the Supabase project can see profiles, chats and email addresses.
+- Anyone with the link can create an account, but can't see any clubs or chats without a club code.
+- There are no push notifications.

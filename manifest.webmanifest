@@ -1,8 +1,8 @@
 {
   "name": "Lightstick club",
   "short_name": "Lightstick",
-  "description": "Kpop-app voor jou en je vrienden",
-  "lang": "nl",
+  "description": "Kpop app for you and your friends",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

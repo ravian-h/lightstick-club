@@ -1,5 +1,5 @@
-// Bewaart alleen de app zelf, nooit profielen of berichten.
-const CACHE = 'lightstick-v1';
+// Stores only the app itself, never profiles or messages.
+const CACHE = 'lightstick-v2';
 const FILES = ['./', 'style.css', 'config.js', 'local.js', 'app.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
