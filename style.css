@@ -165,3 +165,4 @@ p.mid{text-align:center;display:block}
 .cc:not(.gone)::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000004d,#0000 20%,#0000 66%,#00000070)}
 .two>button{padding:0 8px}
 .cards .nm+.main{margin-top:16px}
+.pick .chips{padding:10px 0 4px}.pick .wall button.on .tl{outline:3px solid var(--ink);outline-offset:3px;border-radius:9px}.n .s{display:block;font-size:13px}.cards .tabs+.main{margin-top:18px}.pick .item{text-align:left}

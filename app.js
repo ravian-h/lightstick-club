@@ -12,7 +12,7 @@ const GROUPS=['BTS','BLACKPINK','Stray Kids','TWICE','SEVENTEEN','NewJeans','aes
 const LIKES=['Photocards','Concerts','Dance covers','Albums','Learning Korean','Fan art','K-dramas','Singing'];
 const PROV=['Drenthe','Flevoland','Friesland','Gelderland','Groningen','Limburg','North Brabant','North Holland','Overijssel','Utrecht','Zeeland','South Holland'];
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const POOL=['Felix, Stray Kids','Karina, aespa','Hoshi, SEVENTEEN','Wonyoung, IVE','San, ATEEZ','Nayeon, TWICE','Soobin, TXT','Yunjin, LE SSERAFIM'];
+const POOL=['Felix, Stray Kids, Karma','Karina, aespa, Armageddon','Hoshi, SEVENTEEN, Happy Burstday','Wonyoung, IVE, Ive Empathy','San, ATEEZ, Golden Hour: Part.3','Nayeon, TWICE, Strategy','Soobin, TXT, The Star Chapter: Sanctuary','Yunjin, LE SSERAFIM, Hot'];
 const s=(k,x,y,z,r=0)=>({k,x,y,z,r}),w=(t,c,x,y,z,r=0)=>({k:'word',t,c,x,y,z,r});
 const fan=(id,nick,n,look,groups,bias,likes,ans,pr,re,have,want,x)=>({id,g:id[0]==='a'?'18':'t',nick,code:nick.toUpperCase()+'-'+n,art:look[0],sig:look[1],st:look[2],groups,bias,likes,ans,pr:pr.map((a,i)=>Array.isArray(a)?a:[PROMPTS[i],a]),re,have:have.map(i=>POOL[i]),want:want.map(i=>POOL[i]),...x});
 const P=[
@@ -41,7 +41,7 @@ const CREW={t:['t1','t2','t3','t4'],18:['a1','a2','a3','a4']},VIA={t3:'t2',t4:'t
 
 /* ---------- State ---------- */
 const plain=()=>({art:'sky',sig:'',st:[]});
-const fresh=()=>({scr:'welcome',step:1,g:'13',me:null,look:plain(),gifts:[],f:{},club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',fan:'',back:['club',''],col:{},won:{},day:0,chal:false,played:false,play:null,tg:'Cute',ret:'',seg:'swipe',cm:'set',have:[],want:[],ans:'',err:'',tray:'stickers',lc:'pink',first:false});
+const fresh=()=>({scr:'welcome',step:1,g:'13',me:null,look:plain(),gifts:[],f:{},club:null,ms:{},ix:{},un:{},fr:{},sw:{},last:'',bl:[],on:{},talk:'',fan:'',back:['club',''],col:{},won:{},day:0,chal:false,played:false,play:null,tg:'Cute',ret:'',seg:'swipe',cm:'set',pk:null,have:[],want:[],ans:'',err:'',tray:'stickers',lc:'pink',first:false});
 // Extra decorations for the example fans: a sleeve, and a snowflake (x, y, size, turn)
 const EXTRA={t1:['',88,62,20,8],t2:['blue',84,50,20,-8],t3:['glit',82,34,20,10],t4:['pink',84,72,24,8],t5:['lilac'],a1:['lilac',84,30,20,8],a2:['black',84,72,22,-8],a3:['',84,60,20,10],a4:['blue',18,40,20,-8],a6:['check'],a7:['pink'],a9:['holo']};for(const id in EXTRA){const x=P.find(x=>x.id===id),[fr,...p]=EXTRA[id];x.fr=fr;if(p.length)x.st.push(s('snow',...p))}
 let S=fresh(),epoch=0,typing={},toastT,sheet=null,sel=-1,hist=[],choice='bow',live='',move=null,swipe=null,pend=false,lastKey='',lastFoot=null;
@@ -52,7 +52,7 @@ const isFriend=id=>S.fr[id]==='friend',inClub=id=>!!S.club?.mem.includes(id);
 const msgs=k=>(S.ms[k]||[]).filter(m=>m.u==='me'||ok(m.u)),waiting=()=>friends().filter(x=>msgs('p:'+x.id).length&&msgs('p:'+x.id).at(-1).u!=='me');
 const deck=()=>P.filter(x=>x.g==='18'&&ok(x.id)&&!S.sw[x.id]&&!S.fr[x.id]&&!inClub(x.id)&&!S.club?.req.includes(x.id)).sort((a,b)=>shared(b).length-shared(a).length);
 const mycode=()=>(norm(S.me.nick).replace(/\W/g,'').toUpperCase()||'FAN')+'-64';
-const cardId=c=>'pic:'+norm(c);
+const cardId=c=>'pic:'+norm(c),cardArt0=c=>S.pics?.includes(cardId(c))?cardId(c):PICS[[...norm(c)].reduce((a,x)=>a+x.charCodeAt(0),0)%PICS.length];
 
 /* ---------- Small building blocks ---------- */ const CTABS=[['set','Collection'],['have','To trade'],['want','Looking for']],own=()=>CARDS.map((_,i)=>i).filter(i=>S.col[i]),tset=()=>sheet&&S.tg==='Tape'?'Cute':S.tg,sets=no=>`<div class="sets">${Object.keys(SETS).filter(k=>k!==no).map(k=>btn('tg',k,k,'',`aria-pressed="${tset()===k}"`)).join('')}</div>`;
 const btn=(a,t,v='',c='txt',x='')=>`<button type="button" data-a="${a}" data-v="${esc(v)}" class="${c}" ${x}>${t}</button>`;
@@ -99,15 +99,15 @@ disc:()=>{const sw=!teen()&&S.seg==='swipe',t=teen()?'':tabs('seg',S.seg,[['swip
 chats:()=>{const f=friends(),se=Object.keys(S.fr).filter(id=>S.fr[id]==='sent'&&ok(id)).map(who);return [`${head('Chats',teen()?btn('sheet','Add a friend','code'):'')}
 ${f.length?f.map(x=>{const k='p:'+x.id,l=msgs(k).at(-1);return `<button type="button" class="item" data-a="talk" data-v="${k}">${thumb(x)}<div><b>${esc(x.nick)}${S.un[k]?'<i class="dot" title="New"></i>':''}</b><span class="s cutt">${esc(l?l.k?'Sticker':l.t:'Say hi!')}</span></div></button>`}).join(''):`<div class="sec"><h2>No private chats yet</h2><p class="lead">${teen()?'You can chat in private with people who gave you their friend code. Ask for it in person.':'Swipe through fans, or ask someone in your club to talk.'}</p>${teen()?btn('sheet','Enter friend code','code','main'):btn('go','Start swiping','disc','main')}</div>`}
 ${se.map(x=>`<div class="item">${thumb(x)}<div><b>${esc(x.nick)}</b><span class="s">Waiting for an answer</span></div>${btn('undoSw','Take back',x.id)}</div>`).join('')}${teen()?`<div class="sec">${btn('sheet','Show my friend code','mycode')}</div>`:''}`]},
-cards:()=>{if(S.cm==='set')return collection();const l=S[S.cm],d=deals(),more=POOL.filter(c=>![...S.have,...S.want].some(x=>norm(x)===norm(c))).slice(0,3);return [`${head('Photocards')}${tabs('cm',S.cm,CTABS)}<form class="line" data-s="card"><input ${fld('card','maxlength="60" aria-label="Card" placeholder="Name, group"')}><button class="txt">Add</button></form>
-${l.length?`<div class="wall">${l.map(c=>btn('sheet',`${tl({art:S.pics?.includes(cardId(c))?cardId(c):PICS[[...norm(c)].reduce((a,x)=>a+x.charCodeAt(0),0)%PICS.length],st:[]})}<span class="n">${esc(c)}</span>`,'card:'+c,'')).join('')}</div>`:`<p class="s">${S.cm==='have'?'Add cards you want to trade.':'Add cards you’re still missing.'}</p>${more.length?`<div class="links">${more.map(c=>btn('addc',esc(c),c)).join('')}</div>`:''}`}
+cards:()=>{if(S.cm==='set')return collection();const l=S[S.cm],d=deals(),more=POOL.filter(c=>![...S.have,...S.want].some(x=>sameCard(x,c))).slice(0,3);return [`${head('Photocards')}${tabs('cm',S.cm,CTABS)}${btn('clist','Pick from the card list','','main wide')}<form class="line" data-s="card"><input ${fld('card','maxlength="80" aria-label="Add a card yourself" placeholder="Or type it: name, group, album"')}><button class="txt">Add</button></form>
+${l.length?`<div class="wall">${l.map(c=>btn('sheet',`${tl({art:cardArt0(c),st:[]})}<span class="n">${esc(c)}</span>`,'card:'+c,'')).join('')}</div>`:`<p class="s">${S.cm==='have'?'Add cards you want to trade.':'Add cards you’re still missing.'}</p>${more.length?`<div class="links">${more.map(c=>btn('addc',esc(c),c)).join('')}</div>`:''}`}
 <div class="ques"><h2>Possible trades</h2></div>${d.length?d.map(({x,get,give})=>`<div class="item">${thumb(x,1)}<div><b>${esc(x.nick)}</b>${get.length?`<span class="s">Has ${esc(list(get))}</span>`:''}${give.length?`<span class="s">Wants ${esc(list(give))}</span>`:''}</div>${S.fr[x.id]==='sent'?'<span class="s">Asked</span>':btn('trade','Ask',x.id)}</div>`).join(''):'<p class="s">No match yet. Add cards you have and cards you want.</p>'}${teen()?'<p class="s sec">You only see trades with your club and your friends. Trade in person, for example at school. Don’t send your address around.</p>':''}`]},
 me:()=>{const m=S.me;return [`${head(esc(m.nick),btn('edit','Edit profile'))}<div class="stage">${tl(S.look)}${btn('deco',S.gifts.length?`Decorate, ${S.gifts.length} new ${S.gifts.length===1?'sticker':'stickers'}`:'Decorate','','main')}</div>${m.pr.map(([q,a])=>`<div class="pr"><span class="s">${esc(q)}</span><h2>${esc(a)}</h2></div>`).join('')}${m.bias?`<div class="pr"><span class="s">Bias</span><h2>${esc(m.bias)}</h2></div>`:''}<div class="pr"><span class="s">Fan of</span><h2>${esc(list(m.groups))}</h2></div>${m.likes.length?`<div class="pr"><span class="s">Into</span><h2>${esc(low(m.likes))}</h2></div>`:''}
 <div class="menu">${teen()?btn('sheet','My friend code','mycode'):''}${btn('sheet',`Blocked fans${S.bl.length?` (${S.bl.length})`:''}`,'blocked')}${btn('sheet','Making friends safely','tips')}${btn('sheet','About this trial','about')}</div>`]},
 talk:()=>{const k=S.talk,t=k[0],id=k.slice(2),x=t==='p'?who(id):null;return [`${head(esc(x?x.nick:t==='c'?S.club.name:id),btn('leave','Back'))}${x?btn('fan','View profile',x.id):t==='r'?`<p class="s">Ages ${gl(S.g)}. In the real app, a moderator is here.</p>`:''}<div id="log" aria-live="polite">${log(k)}</div>`,`<form class="line" data-s="send"><input id="f-draft" data-f="draft" autocomplete="off" maxlength="500" aria-label="Message" placeholder="Message">${btn('stick','Sticker','m:')}<button class="txt">Send</button></form>`]}};
 
 function rooms(){const a=[...S.me.groups,...GROUPS.filter(g=>!S.me.groups.includes(g))].slice(0,9);return `<p class="lead">Chat with other fans aged ${gl(S.g)}.</p>${a.map(g=>`<div class="item"><div><b class="xl">${esc(g)}${S.un['r:'+g]?'<i class="dot" title="New"></i>':''}</b><span class="s">${8+g.length*5%11} of 20 fans</span></div>${btn('room',S.ms['r:'+g]?'Open':'Join',g)}</div>`).join('')}<p class="s sec">In the real app, a group is only open when an adult moderator is around.</p>`}
-function deals(){const all=teen()?[...new Set([...crew(),...friends()])]:P.filter(x=>x.g==='18'&&ok(x.id)),hit=(a,b)=>a.filter(c=>b.some(y=>norm(y)===norm(c)));
+function deals(){const all=teen()?[...new Set([...crew(),...friends()])]:P.filter(x=>x.g==='18'&&ok(x.id)),hit=(a,b)=>a.filter(c=>b.some(y=>sameCard(y,c)));
   return all.map(x=>({x,get:hit(x.have,S.want),give:hit(x.want,S.have)})).filter(d=>d.get.length||d.give.length).sort((a,b)=>(b.get.length&&b.give.length?1:0)-(a.get.length&&a.give.length?1:0))}
 const risky=t=>/(\+|\b0)[\d\s().-]{8,}\d/.test(t)||/\b[1-9]\d{3}\s?[A-Z]{2}\b/.test(t)||/\S+@\S+\.\S+/.test(t)||/\b[A-Z]{2,}-\d{1,2}\b/.test(t)||/\b(snap(chat)?|insta(gram)?|whatsapp|telegram|discord)\b/i.test(t);
 const asks=t=>/\byour\b.*\b(number|address|photos?|snap)\b/i.test(t||'')&&/\bsend\b/i.test(t);
@@ -130,7 +130,7 @@ done:()=>`${h('Thanks for speaking up')}<p>This is a trial, so your report wasn�
 sure:()=>`${h('Do you really want to share this?')}<p>Your message seems to contain a number, address, code or account. ${S.talk[0]==='p'?'Only share that with someone you know in real life.':'Everyone in this group can read it.'}</p>${two(btn('force','Send anyway','','line2'),btn('close','Edit','','main'))}`,
 stop:()=>`${h('We don’t allow this')}<p>In a fandom group you can’t share a number, address, friend code or an account from another app. That keeps it safe for everyone.</p>${shut('Edit my message')}`,
 stick:t=>{const[a,id]=t.split(':'),x=who(id),q=quote(t),note=x&&(isFriend(id)||inClub(id));return `${h(a==='m'?'Send a sticker':a==='t'?`A sticker for ${esc(x.nick)}`:`Add a sticker to ${esc(x.nick)}’s answer`)}${q?`<p class="s">${esc(q)}</p>`:a==='t'?`<p class="s">${esc(x.nick)} decides where it goes.</p>`:''}${sets('Tape')}<div class="tray">${SETS[tset()].map(k=>`<button type="button" data-a="pick" data-v="${k}" aria-label="${STK[k][0]}" aria-pressed="${choice===k}">${pic(k)}</button>`).join('')}</div>${q&&note?`<div class="line"><input ${fld('note','maxlength="150" aria-label="Message" placeholder="Say something about it (optional)"')}></div><p class="s">Your message goes to ${isFriend(id)?'your private chat':'the group chat'}.</p>`:''}${two(btn('close','Cancel','','line2'),btn('put',a==='m'?'Send':a==='t'?'Give it':'Add it',t,'main'))}`},
-card:c=>{const has=S.pics?.includes(cardId(c));return `${h(esc(c))}<div class="mid">${tl({art:has?cardId(c):PICS[[...norm(c)].reduce((a,x)=>a+x.charCodeAt(0),0)%PICS.length],st:[]})}</div><label class="file"><span class="txt">${has?'Change photo':'Add a photo of this card'}</span><input type="file" id="cardpic" data-c="${esc(c)}" accept="image/*"></label><p class="s">The photo stays on this device.</p>${two(btn('delc','Remove card',c,'line2'),btn('close','Done','','main'))}`},
+card:c=>{const has=S.pics?.includes(cardId(c));return `${h(esc(c))}<div class="mid">${tl({art:cardArt0(c),st:[]})}</div><label class="file"><span class="txt">${has?'Change photo':'Add a photo of this card'}</span><input type="file" id="cardpic" data-c="${esc(c)}" accept="image/*"></label><p class="s">The photo stays on this device.</p>${two(btn('delc','Remove card',c,'line2'),btn('close','Done','','main'))}`},
 blocked:()=>`${h('Blocked fans')}${S.bl.length?S.bl.map(id=>`<div class="item"><div><b>${esc(who(id).nick)}</b></div>${btn('unblock','Unblock',id)}</div>`).join(''):'<p>You haven’t blocked anyone.</p>'}${shut()}`,
 tips:()=>`${h('Making friends safely')}<ul class="plain"><li>Only give your club code and friend code to people you know.</li><li>Don’t share your address, school or phone number in a group.</li><li>Does someone ask for photos or money? Say no and report it.</li><li>Does something feel wrong? Talk about it with someone you trust.</li></ul>${shut()}`,
 about:()=>`${h('About this trial')}<p>All the fans are made up. Your profile, messages and photos stay on this device, and nothing gets sent.</p><p class="s">See the app as someone aged</p><div class="chips">${['13','16','18'].map(g=>`<button type="button" data-a="as" data-v="${g}" aria-pressed="${S.g===g}">${gl(g)}</button>`).join('')}</div><p class="s">Switching starts a new example club. You keep your profile, toploader and cards.</p>${btn('sheet','Delete everything and start over','wipe')}${shut()}`,
@@ -141,7 +141,7 @@ const quote=t=>{const[a,id,i]=t.split(':');return a==='q'?who(id).ans:a==='p'?wh
 const TABS=[['club','Club'],['disc','Discover'],['chats','Chats'],['cards','Cards'],['me','You']];
 function render(){
   if(swipe||move){pend=true;return}
-  const key=[S.scr,S.step,S.talk,S.seg,S.fan,S.play?.i,S.play?.end].join('|'),same=key===lastKey,a=document.activeElement,b=$('scr'),y=b.scrollTop;
+  const key=[S.scr,S.step,S.talk,S.seg,S.fan,S.play?.i,S.play?.end,S.pk?.g,S.pk?.a].join('|'),same=key===lastKey,a=document.activeElement,b=$('scr'),y=b.scrollTop;
   const q=!a||a===document.body||a.closest('dialog')?'':a.id?'#'+CSS.escape(a.id):a.dataset.st!==undefined?`[data-st="${a.dataset.st}"]`:a.dataset.a?`[data-a="${a.dataset.a}"][data-v="${CSS.escape(a.dataset.v||'')}"]`:'';
   const[body,foot='']=SCR[S.scr]();b.className='scr '+S.scr;b.innerHTML=body;paint(b);
   if(foot!==lastFoot||!same){$('foot').innerHTML=foot;$('foot').hidden=!foot;lastFoot=foot;if(S.scr==='talk')$('f-draft').value=S.f.draft||''}
@@ -211,7 +211,7 @@ refuse(v){S.club.req=S.club.req.filter(x=>x!==v);S.club.no.push(v);close();arriv
 talk(v){close();S.scr='talk';S.talk=v;S.ms[v]=S.ms[v]||[];S.un[v]=false;S.f.draft=''},
 leave(){const t=S.talk[0];S.scr=t==='c'?'club':t==='r'?'disc':'chats';if(t==='r')S.seg='rooms';S.talk=''},
 room(v){const k='r:'+v;if(!S.ms[k])S.ms[k]=TALK[pg()].room.map(([u,t])=>({u,t}));A.talk(k)},
-seg(v){S.seg=v},cm(v){S.cm=v},
+seg(v){S.seg=v},cm(v){S.cm=v},clist(){S.scr='pick';S.pk=null},pg(v){S.pk={g:v,a:''}},pa(v){S.pk={g:S.pk.g,a:v}},pback(){if(S.pk?.a)S.pk={g:S.pk.g,a:''};else if(S.pk)S.pk=null;else S.scr='cards'},pdone(){S.scr='cards';S.pk=null},
 addc(v){if(![...S.have,...S.want].some(x=>norm(x)===norm(v)))S[S.cm].push(v);else toast('This card is already on one of your lists')},
 delc(v){for(const k of ['have','want'])S[k]=S[k].filter(x=>x!==v);dropPhoto(cardId(v));S.pics=(S.pics||[]).filter(x=>x!==cardId(v));close()},
 trade(v){const x=who(v),d=deals().find(d=>d.x.id===v),t=d.get.length?`do you still have ${d.get[0]}? I’d love to trade`:`I have ${d.give[0]}. Want to trade?`;
@@ -343,10 +343,23 @@ swap(v){const[a,b,id]=v.split(':');if(cnt(a)<2||cnt(b))return 1;S.col[a]--;S.col
 // The shine follows your finger
 document.addEventListener('pointermove',e=>{const t=e.target.closest?.('.tilt');if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.x)/r.width,y=(e.clientY-r.y)/r.height;t.style.setProperty('--x',x.toFixed(3));t.style.setProperty('--y',y.toFixed(3))});
 
-/* ---------- Start ---------- */
+/* ---------- The card list (cards.js): group, album, member ---------- */
+const LIST=CardList.map(([g,m,a])=>({g,a:a.split(' / ').map(x=>({n:x.slice(0,-5),y:x.slice(-4)})),m:m.split(', ').map(x=>{const[,n,r]=x.match(/^(.*?)(?: \[(.*)\])?$/);return{n,r:r?r.split(';'):[]}})}));
+const onAlbum=(G,i)=>G.m.filter(x=>x.r.every(q=>{const j=G.a.findIndex(a=>a.n===q.slice(1));return q[0]==='<'?i<j:q[0]==='>'?i>j:i!==j})).map(x=>`${x.n}, ${G.g}, ${G.a[i].n}`);
+// "Felix, Stray Kids" means any album, so it matches a Felix card from one album too
+const loose=(a,b)=>a.split(', ').length===2&&norm(b).startsWith(norm(a)+' '),sameCard=(a,b)=>norm(a)===norm(b)||loose(a,b)||loose(b,a);
+const inList=(k,c)=>S[k].some(x=>norm(x)===norm(c)),cardsOf=n=>n===1?'1 card':n+' cards';
+SCR.pick=()=>{if(!S[S.cm])S.cm='have';const G=S.pk&&LIST.find(x=>x.g===S.pk.g),i=G?G.a.findIndex(x=>x.n===S.pk.a):-1,to=S.cm==='have'?'To trade':'Looking for',bk=btn('pback','Back'),ft=btn('pdone','Done','','main wide');
+  if(!G){const mine=x=>S.me.groups.some(g=>x.g===g||x.g.startsWith(g+' ')),part=(t,l)=>l.length?`<div class="sec"><h2>${t}</h2></div><div class="chips">${l.map(x=>btn('pg',esc(x.g),x.g,'')).join('')}</div>`:'';
+    return [`${head('Pick a group',bk)}${part('Your groups',LIST.filter(mine))}${part(LIST.some(mine)?'More groups':'All groups',LIST.filter(x=>!mine(x)))}<p class="s">The list has the normal album cards. Shop gifts, event cards and other versions aren’t in it, but you can type those yourself.</p>`,ft]}
+  if(i<0)return [`${head(esc(G.g),bk)}<p class="lead">Which album?</p>${G.a.map((a,j)=>{const c=onAlbum(G,j),n=c.filter(x=>inList(S.cm,x)).length;return `<button type="button" class="item" data-a="pa" data-v="${esc(a.n)}"><div><b>${esc(a.n)}</b><span class="s">${a.y}, ${cardsOf(c.length)}</span></div>${n?`<span class="s">${n} added</span>`:''}</button>`}).reverse().join('')}`,ft];
+  const o=S.cm==='have'?'want':'have';return [`${head(esc(G.a[i].n),bk)}<p class="lead">${S.cm==='have'?'Tap the cards you want to trade.':'Tap the cards you’re looking for.'}</p><div class="wall">${onAlbum(G,i).map(c=>{const on=inList(S.cm,c),ot=inList(o,c);return btn('tgl',`${tl({art:cardArt0(c),st:[]})}<span class="n">${esc(c.split(', ')[0])}${on||ot?`<span class="s">${on?to:o==='have'?'To trade':'Looking for'}</span>`:''}</span>`,c,on?'on':'',`aria-pressed="${on}"`)}).join('')}</div>`,ft]};
+Object.assign(A,{tgl(v){const o=S.cm==='have'?'want':'have';if(inList(o,v))return toast(`This card is on your ${o==='have'?'To trade':'Looking for'} list`);if(!inList(S.cm,v))S[S.cm].push(v);else if(S.pics?.includes(cardId(v))){pop('card:'+S[S.cm].find(x=>norm(x)===norm(v)));return 1}else S[S.cm]=S[S.cm].filter(x=>norm(x)!==norm(v))}});
 
+
+/* ---------- Start ---------- */
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&SCR[d.scr])S={...fresh(),...d,play:null,cm:d.col?d.cm:'set'};if(S.scr==='game')S.scr='play'}catch(e){console.error(e)}
-if(!S.club&&['club','disc','chats','cards','me','fan','talk','play'].includes(S.scr))S.scr=S.me?'start':'welcome';
+if(!S.club&&['club','disc','chats','cards','me','fan','talk','play','pick'].includes(S.scr))S.scr=S.me?'start':'welcome';
 render();for(const id in S.fr)if(S.fr[id]==='sent')wait(id);arrive();lateJoin();
 Promise.all(['84px "Bagel Fat One"','700 26px Gaegu'].map(f=>document.fonts?.load(f))).then(()=>soft(),()=>{});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(console.error);
