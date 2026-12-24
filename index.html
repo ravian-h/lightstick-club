@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Lightstick club</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a0d35">
+<meta name="description" content="Kpop-app voor jou en je vrienden: fanprofielen, groepschat en photocards ruilen.">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lightstick">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Dongle:wght@700&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="stage">
+<svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M180 0 20 420H400ZM820 0 600 420H980Z" fill="#6d1a4e"/><path d="M500 0 340 420H660Z" fill="#862560"/>
+<path d="M0 330Q500 270 1000 330V420H0Z" fill="#360826"/><g id="crowd" fill="#2b0820"></g></svg>
+<div class="in">
+<div class="top"><h1>Lightstick club</h1><button id="edit" hidden>Mijn profiel</button></div>
+<p id="say" role="status">De zaal gaat open…</p>
+<div id="sticks"></div>
+</div>
+</header>
+<main class="in">
+<p id="note" role="alert" hidden></p>
+
+<section id="v-login" class="view" hidden><form class="box" id="login">
+<h2>Kom binnen</h2>
+<label>E-mailadres<input id="email" type="email" autocomplete="email" required></label>
+<label>Wachtwoord, minstens 8 tekens<input id="pass" type="password" autocomplete="current-password" minlength="8" required></label>
+<div class="acts start"><button name="act" value="in">Log in</button><button class="plain" name="act" value="up">Nieuw account</button><button type="button" class="plain" id="guest">Verder zonder account</button></div>
+<p class="dim">Je vrienden zien je e-mailadres niet. De beheerder van de app kan het wel zien.</p>
+</form></section>
+
+<section id="v-club" class="view" hidden><div class="two">
+<form class="box" id="join"><h2>Doe mee</h2><label>Clubcode van je vriend<input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" required></label><button>Ga naar de club</button></form>
+<form class="box" id="create"><h2>Start een club</h2><label>Naam van je club<input id="cname" maxlength="40" autocomplete="off" required></label><button>Maak club</button></form>
+</div></section>
+
+<div id="v-main" class="view" hidden>
+<nav role="tablist" aria-label="Onderdelen">
+<button role="tab" id="t-vrienden" aria-controls="vrienden">Vrienden</button>
+<button role="tab" id="t-chat" aria-controls="chat">Chat</button>
+<button role="tab" id="t-kaarten" aria-controls="kaarten">Photocards</button>
+</nav>
+<section id="vrienden" role="tabpanel" aria-labelledby="t-vrienden">
+<div class="cards" id="fans"></div>
+<div class="box" id="clubbox"><h2 id="clubname">Club</h2><p>Clubcode: <strong id="clubcode"></strong></p>
+<p class="dim">Iedereen met deze code kan bij de club, tot maximaal 50 mensen.</p>
+<div class="acts start"><button id="invite">Nodig vrienden uit</button><button id="newcode" class="plain">Nieuwe code</button><button id="leave" class="plain">Verlaat club</button></div></div>
+</section>
+<section id="chat" role="tabpanel" aria-labelledby="t-chat" hidden>
+<div id="log" aria-live="polite" tabindex="0" aria-label="Berichten"></div>
+<form class="line" id="send"><input id="draft" aria-label="Bericht" placeholder="Schrijf iets aan de groep" maxlength="600" autocomplete="off"><button>Stuur</button></form>
+</section>
+<section id="kaarten" role="tabpanel" aria-labelledby="t-kaarten" hidden>
+<div class="box"><h2>Ruilkansen</h2><ul id="deals"></ul></div>
+<div class="two">
+<div class="box"><h2>Ik heb dubbel</h2><form class="line" id="f-have"><input id="i-have" aria-label="Dubbele kaart" placeholder="Groep, naam, album" maxlength="80" autocomplete="off"><button>Voeg toe</button></form><ul id="l-have"></ul></div>
+<div class="box"><h2>Ik zoek</h2><form class="line" id="f-want"><input id="i-want" aria-label="Gezochte kaart" placeholder="Groep, naam, album" maxlength="80" autocomplete="off"><button>Voeg toe</button></form><ul id="l-want"></ul></div>
+</div>
+<p class="dim">Een ruilkans verschijnt als jij en een vriend de kaart hetzelfde opschrijven. Hoofdletters en leestekens maken niet uit.</p>
+</section>
+</div>
+
+<p id="trial" class="dim" hidden>Proefversie: alles staat alleen op dit toestel. Vrienden kunnen nog niet meedoen.</p> class="acts start" hidden><button id="logout" class="plain">Log uit</button><button id="wipe" class="plain">Verwijder mijn account</button></div>
+<p id="install" class="dim">Op je beginscherm zetten: kies in Safari Deel en dan Zet op beginscherm. Kies in Chrome het menu en dan App installeren.</p>
+</main>
+
+<dialog id="dlg" aria-labelledby="dh"><form id="prof">
+<h2 id="dh">Mijn fanprofiel</h2>
+<label>Bijnaam<input id="p-nick" required maxlength="24" autocomplete="off"></label>
+<label>Bias<input id="p-bias" maxlength="40" autocomplete="off" placeholder="Je favoriete idol"></label>
+<label>Ik luister nu naar<input id="p-song" maxlength="80" autocomplete="off" placeholder="Titel en artiest"></label>
+<fieldset><legend>Favoriete groepen</legend><div class="pick" id="groups"></div></fieldset>
+<label>Andere groepen, met komma's ertussen<input id="p-other" maxlength="200" autocomplete="off"></label>
+<fieldset><legend>Kleur van je lightstick</legend><div class="pick" id="colors"></div></fieldset>
+<p class="dim">Alleen je clubgenoten zien je profiel in de app.</p>
+<div class="acts"><button type="button" class="plain" id="cancel">Annuleer</button><button id="save">Bewaar profiel</button></div>
+</form></dialog>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
